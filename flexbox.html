@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Flexbox Demo</title>
+    <link rel="stylesheet" href="flexbox.css">
+
+<style>
+/* ---------- BASIC PAGE ---------- */
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+/* ---------- CONTROLS ---------- */
+.controls {
+  margin-bottom: 20px;
+}
+
+.controls label {
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+/* ---------- FLEX CONTAINER ---------- */
+.flex-container {
+  display: flex;
+  border: 2px dashed #999;
+  padding: 10px;
+  height: 150px;
+  gap: 10px;
+}
+
+/* FLEX ITEMS */
+.box {
+  background: steelblue;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  width: 60px;
+}
+
+/* ---------- FLEX-DIRECTION CONTROLS ---------- */
+#row:checked ~ .flex-container {
+  flex-direction: row;
+}
+
+#column:checked ~ .flex-container {
+  flex-direction: column;
+}
+
+/* ---------- JUSTIFY-CONTENT CONTROLS ---------- */
+#center:checked ~ .flex-container {
+  justify-content: center;
+}
+
+#space:checked ~ .flex-container {
+  justify-content: space-between;
+}
+
+/* ---------- ALIGN-ITEMS CONTROLS ---------- */
+#align-center:checked ~ .flex-container {
+  align-items: center;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Flexbox (CSS Only)</h1>
+
+<div class="controls">
+  <strong>flex-direction:</strong>
+  <label><input type="radio" name="direction" id="row" checked> row</label>
+  <label><input type="radio" name="direction" id="column"> column</label>
+</div>
+
+<div class="controls">
+  <strong>justify-content:</strong>
+  <label><input type="radio" name="justify" id="center"> center</label>
+  <label><input type="radio" name="justify" id="space"> space-between</label>
+</div>
+
+<div class="controls">
+  <strong>align-items:</strong>
+  <label><input type="radio" name="align" id="align-center"> center</label>
+</div>
+
+<!-- FLEXBOX -->
+<div class="flex-container">
+  <div class="box">1</div>
+  <div class="box">2</div>
+  <div class="box">3</div>
+</div>
+
+</body>
+</html>
